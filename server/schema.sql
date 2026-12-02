@@ -122,3 +122,26 @@ CREATE TABLE IF NOT EXISTS app_lock (
 ) ENGINE=InnoDB;
 
 INSERT IGNORE INTO app_lock (id) VALUES (1);
+
+-- Importable default accounts. Passwords are stored as bcrypt hashes.
+INSERT INTO accounts
+  (first_name, last_name, email, password_hash, role, status)
+VALUES
+  ('Gabriel', 'Gillera', 'auditor@usc.edu.ph',
+   '$2y$12$vg4hM2TSw3vwrWfdRhtLKuwOxyWcvSN5uGWvykQ97GicUK7VFNs7K',
+   'Auditor', 'approved'),
+  ('Terrence', 'Bagiuo', 'user@usc.edu.ph',
+   '$2y$12$V2hbSEPHoiYVZGgEhXvGkedtpbZfnw6Sx6DmGBjaT0OhgyHA4d2Lm',
+   'User', 'approved'),
+  ('Ulyxis', 'Dave', 'treasurer@usc.edu.ph',
+   '$2y$12$XeJSXZOqlgFatwOT3yTZt.dHbJ/g2v28mFqmA488JzcL0H05SIZK2',
+   'Treasurer', 'approved'),
+  ('Natalie', 'Cabillada', 'natalie@usc.edu.ph',
+   '$2y$12$RP3SJIJeZpMakrZiMw4yT.xOZN0Oz3cL/UoWAimH4oTSOKC4sLCzi',
+   'Admin', 'approved')
+ON DUPLICATE KEY UPDATE
+  first_name = VALUES(first_name),
+  last_name = VALUES(last_name),
+  password_hash = VALUES(password_hash),
+  role = VALUES(role),
+  status = VALUES(status);
